@@ -31,17 +31,17 @@ TESTS = $(check_PROGRAMS)
 pkgconfigdir = $(libdir)/pkgconfig
 pkgconfig_DATA = cpputest.pc
 
-cmakemodulesdir = $(libdir)/CppUTest/cmake/Modules
+cmakemodulesdir = $(libdir)/cmake/CppUTest/Modules
 cmakemodules_DATA = \
   cmake/Modules/CppUTest.cmake \
   cmake/Modules/CppUTestBuildTimeDiscoverTests.cmake \
   cmake/Modules/_CppUTestDiscovery.cmake
 
-cmakescriptsdir = $(libdir)/CppUTest/cmake/Scripts
+cmakescriptsdir = $(libdir)/cmake/CppUTest/Scripts
 cmakescripts_DATA = \
   cmake/Scripts/CppUTestBuildTimeDiscoverTests.cmake
 
-cmakedir = $(libdir)/CppUTest/cmake
+cmakedir = $(libdir)/cmake/CppUTest
 cmake_DATA = \
   pkg/CppUTestConfigVersion.cmake
 
