@@ -380,7 +380,7 @@ void FailableMemoryAllocator::checkAllFailedAllocsWereDone()
             failText = StringFromFormat("Expected allocation number %d was never done", (int) head_->allocNumberToFail_);
 
         currentTest->failWith(FailFailure(currentTest, currentTest->getName().asCharString(), currentTest->getLineNumber(), failText));
-    }
+    } // LCOV_EXCL_LINE
 }
 
 void FailableMemoryAllocator::clearFailedAllocs()
