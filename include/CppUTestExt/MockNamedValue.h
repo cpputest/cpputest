@@ -148,6 +148,7 @@ public:
     virtual const unsigned char* getMemoryBuffer() const;
     virtual const void* getConstObjectPointer() const;
     virtual void* getObjectPointer() const;
+    virtual bool isConstObject() const;
     virtual size_t getSize() const;
 
 
@@ -187,6 +188,7 @@ private:
         const void* outputPointerValue_;
     } value_;
     size_t size_;
+    bool isConstObject_;
     MockNamedValueComparator* comparator_;
     MockNamedValueCopier* copier_;
     static MockNamedValueComparatorsAndCopiersRepository* defaultRepository_;

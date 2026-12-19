@@ -43,7 +43,7 @@ MockNamedValueComparatorsAndCopiersRepository* MockNamedValue::getDefaultCompara
     return defaultRepository_;
 }
 
-MockNamedValue::MockNamedValue(const SimpleString& name) : name_(name), type_("int"), size_(0), comparator_(NULLPTR), copier_(NULLPTR)
+MockNamedValue::MockNamedValue(const SimpleString& name) : name_(name), type_("int"), size_(0), isConstObject_(false), comparator_(NULLPTR), copier_(NULLPTR)
 {
     value_.intValue_ = 0;
 }
@@ -157,6 +157,7 @@ void MockNamedValue::setConstObjectPointer(const SimpleString& type, const void*
 {
     type_ = type;
     value_.constObjectPointerValue_ = objectPtr;
+    isConstObject_ = true;
     if (defaultRepository_)
     {
         comparator_ = defaultRepository_->getComparatorForType(type);
@@ -168,6 +169,7 @@ void MockNamedValue::setObjectPointer(const SimpleString& type, void* objectPtr)
 {
     type_ = type;
     value_.objectPointerValue_ = objectPtr;
+    isConstObject_ = false;
     if (defaultRepository_)
     {
         comparator_ = defaultRepository_->getComparatorForType(type);
@@ -352,6 +354,11 @@ const void* MockNamedValue::getConstObjectPointer() const
 void* MockNamedValue::getObjectPointer() const
 {
     return value_.objectPointerValue_;
+}
+
+bool MockNamedValue::isConstObject() const
+{
+    return isConstObject_;
 }
 
 size_t MockNamedValue::getSize() const

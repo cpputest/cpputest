@@ -139,3 +139,25 @@ TEST(MockNamedValue, DoublesNotEqualIfOutsideTolerance)
 
   CHECK_FALSE(value->equals(other));
 }
+
+TEST(MockNamedValue, IsNotConstObjectByDefault)
+{
+  CHECK_FALSE(value->isConstObject());
+}
+
+TEST(MockNamedValue, ConstObjectPointerIsConstObject)
+{
+  int object = 0;
+  value->setConstObjectPointer("type", &object);
+  CHECK_TRUE(value->isConstObject());
+  POINTERS_EQUAL(&object, value->getConstObjectPointer());
+}
+
+TEST(MockNamedValue, ObjectPointerIsNotConstObject)
+{
+  int object = 0;
+  value->setConstObjectPointer("type", &object);
+  value->setObjectPointer("type", &object);
+  CHECK_FALSE(value->isConstObject());
+  POINTERS_EQUAL(&object, value->getObjectPointer());
+}
