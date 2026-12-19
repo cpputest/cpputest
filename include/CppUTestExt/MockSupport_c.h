@@ -52,6 +52,10 @@ typedef enum {
     MOCKVALUETYPE_OBJECT
 } MockValueType_c;
 
+/* const and non-const objects are not distinguished. Both are
+ * MOCKVALUETYPE_OBJECT and constObjectValue overlays objectValue, so the union
+ * has more members than tags.
+ * NOLINTNEXTLINE(bugprone-tagged-union-member-count) */
 typedef struct SMockValue_c
 {
     MockValueType_c type;
