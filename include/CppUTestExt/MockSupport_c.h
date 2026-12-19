@@ -52,6 +52,9 @@ typedef enum {
     MOCKVALUETYPE_OBJECT
 } MockValueType_c;
 
+/* TODO: const objects share MOCKVALUETYPE_OBJECT with non-const objects, unlike
+ * pointers. Add MOCKVALUETYPE_CONST_OBJECT and drop the NOLINT.
+ * NOLINTNEXTLINE(bugprone-tagged-union-member-count) */
 typedef struct SMockValue_c
 {
     MockValueType_c type;
