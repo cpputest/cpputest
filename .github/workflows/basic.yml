@@ -175,6 +175,12 @@ jobs:
             cmake_args: -DCMAKE_CXX_STANDARD=11
             preset: GNU
             install: true
+          - name: Linux GNU Shared
+            os: ubuntu-latest
+            cmake_args: -DBUILD_SHARED_LIBS=ON
+            preset: GNU
+            install: true
+            shared: true
           - name: Linux GNU 14
             os: ubuntu-latest
             cmake_args: -DCMAKE_CXX_STANDARD=14
@@ -318,6 +324,20 @@ jobs:
           cmake --build build -j
           ctest --test-dir build
         if: ${{ matrix.install }}
+      - name: Update linker cache
+        run: sudo ldconfig
+        if: ${{ matrix.shared }}
+      - name: Use install via pkg-config
+        # Link with both a C++ and a C driver, using only the pkg-config flags.
+        run: |
+          g++ $(pkg-config --cflags cpputest) \
+            -include CppUTest/MemoryLeakDetectorNewMacros.h \
+            -c .github/pkg-config-test/test.cpp -o pkg_config_test.o
+          for driver in g++ gcc; do
+            $driver pkg_config_test.o -o pkg_config_test_$driver $(pkg-config --libs cpputest)
+            ./pkg_config_test_$driver
+          done
+        if: ${{ matrix.install && startsWith(matrix.os, 'ubuntu') }}
 
       - name: Coverage
         run: |
