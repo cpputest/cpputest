@@ -16,7 +16,7 @@ install(
 
 include(CMakePackageConfigHelpers)
 
-set(CPPUTEST_CONFIG_DEST "${LIB_INSTALL_DIR}/CppUTest/cmake")
+set(CPPUTEST_CONFIG_DEST "${LIB_INSTALL_DIR}/cmake/CppUTest")
 
 configure_package_config_file(CppUTestConfig.cmake.install.in
     ${CMAKE_CURRENT_BINARY_DIR}/install/CppUTestConfig.cmake
