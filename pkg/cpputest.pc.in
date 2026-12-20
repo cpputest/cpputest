@@ -3,9 +3,9 @@ exec_prefix=@exec_prefix@
 libdir=@libdir@
 includedir=@includedir@
 
-Name: CppUtest
+Name: CppUTest
 URL: https://github.com/cpputest/cpputest
 Description: Easy to use unit test framework for C/C++
 Version: @PACKAGE_VERSION@
 Cflags: -I${includedir}
-Libs: -L${libdir} -lstdc++ -lCppUTest -lCppUTestExt
+Libs: -L${libdir} -lCppUTest -lCppUTestExt -lstdc++ -lm
