@@ -1,0 +1,5 @@
+set(CTEST_CUSTOM_POST_TEST
+    "@LCOV@ --capture --directory @CMAKE_BINARY_DIR@ --base-directory @CMAKE_SOURCE_DIR@ --no-external --exclude */tests/* --rc geninfo_unexecuted_blocks=1 --output-file @CMAKE_BINARY_DIR@/coverage.lcov"
+    "@CMAKE_COMMAND@ -E rm -rf @CMAKE_BINARY_DIR@/coverage"
+    "@GENHTML@ @CMAKE_BINARY_DIR@/coverage.lcov --output-directory @CMAKE_BINARY_DIR@/coverage"
+)
