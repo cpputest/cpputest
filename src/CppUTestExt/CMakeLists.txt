@@ -1,4 +1,4 @@
-add_library(CppUTestExt STATIC
+add_library(CppUTestExt
     CodeMemoryReportFormatter.cpp
     GTest.cpp
     IEEE754ExceptionsPlugin.cpp
